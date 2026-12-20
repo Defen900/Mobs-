@@ -1,0 +1,17 @@
+name: SmartMobs
+version: '${version}'
+main: dev.smartmobs.SmartMobsPlugin
+api-version: '26.3'
+folia-supported: true
+description: Умные мобы, классы и элитные мобы для Folia
+commands:
+  smartmobs:
+    description: Управление плагином SmartMobs
+    usage: /smartmobs <reload|list|spawn>
+    permission: smartmobs.admin
+    aliases:
+      - sm
+permissions:
+  smartmobs.admin:
+    description: Доступ к командам SmartMobs
+    default: op
