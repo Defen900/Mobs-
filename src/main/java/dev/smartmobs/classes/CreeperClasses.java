@@ -91,7 +91,9 @@ public final class CreeperClasses {
         }
 
         private void arm(SmartMobsPlugin p, Block b, long ticksLeft) {
+            final long[] elapsed = {0L};
             org.bukkit.Bukkit.getRegionScheduler().runAtFixedRate(p, b.getLocation(), task -> {
+                elapsed[0] += 5L;
                 if (b.getType() != Material.STONE_PRESSURE_PLATE) {
                     MINES.remove(b);
                     task.cancel();
@@ -105,7 +107,7 @@ public final class CreeperClasses {
                     task.cancel();
                     return;
                 }
-                if (task.getExecutionCount() * 5 >= ticksLeft) {
+                if (elapsed[0] >= ticksLeft) {
                     b.setType(Material.AIR);
                     b.getWorld().spawnParticle(Particle.SMOKE, c, 6, 0.2, 0.1, 0.2, 0.01);
                     MINES.remove(b);
